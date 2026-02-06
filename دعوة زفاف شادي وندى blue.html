@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف شادي وندى</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #2c3e50;
+            --accent-color: #1565c0;
+            --gold-color: #c5a059;
+        }
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; font-family: 'Amiri', serif; perspective: 1500px;
+            /* الخلفية الجديدة: لقطة قريبة لبدلة عريس (بابيون) بسيطة ومعبرة */
+            background: url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            transition: background 0.5s;
+        }
+        body::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* طبقة زرقاء خفيفة جداً لتوحيد اللون مع الكارت */
+            background: rgba(13, 71, 161, 0.25); backdrop-filter: blur(2px); z-index: -1;
+        }
+        body.shaking { animation: screenShake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes screenShake {
+            10%, 90% { transform: translate3d(-5px, 0, 0) rotate(-1deg); }
+            20%, 80% { transform: translate3d(10px, 0, 0) rotate(2deg); }
+            30%, 50%, 70% { transform: translate3d(-10px, 0, 0) rotate(-2deg); }
+            40%, 60% { transform: translate3d(10px, 0, 0) rotate(1deg); }
+        }
+        .oops-msg {
+            position: fixed; top: 20%; left: 50%; transform: translateX(-50%);
+            font-family: 'Reem Kufi', sans-serif; font-size: 36px; color: #0d47a1;
+            text-shadow: 2px 2px 0 #fff; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+            width: 90%; text-align: center; background: rgba(255,255,255,0.8); padding: 10px; border-radius: 20px;
+        }
+        .oops-msg.show { opacity: 1; animation: bounceIn 0.5s; }
+        @keyframes bounceIn { 0% { transform: translateX(-50%) scale(0); } 80% { transform: translateX(-50%) scale(1.2); } 100% { transform: translateX(-50%) scale(1); } }
+        
+        .touch-heart { position: absolute; width: 20px; height: 20px; background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/contain; pointer-events: none; animation: floatUp 1s ease-out forwards; z-index: 999; filter: hue-rotate(200deg); } 
+        @keyframes floatUp { 0% { opacity: 1; transform: scale(1) translateY(0); } 100% { opacity: 0; transform: scale(1.5) translateY(-50px); } }
+
+        .stage { position: relative; width: 340px; height: 240px; display: flex; justify-content: center; align-items: center; transition: transform 1.5s ease; z-index: 10; }
+        .stage.messy .card { transform: translate(-40%, -120px) rotate(15deg) !important; }
+        .stage.messy .envelope-wrapper { transform: translateY(20px) rotate(-10deg) !important; }
+        .stage.final-pos { transform: translateY(150px); }
+        .envelope-wrapper { position: absolute; width: 100%; height: 100%; cursor: pointer; z-index: 20; transition: transform 0.5s; }
+        .floating { animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        .envelope { position: relative; width: 100%; height: 100%; 
+            background-color: #bbdefb; 
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png"); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); transform-style: preserve-3d; 
+            border: 1px solid #90caf9; 
+        }
+        .envelope-flower { position: absolute; bottom: 10px; right: 10px; width: 80px; height: 80px; background-image: url('https://cdn-icons-png.flaticon.com/512/9714/9714343.png'); background-size: cover; z-index: 5; opacity: 0.9; filter: hue-rotate(180deg); }
+        .envelope::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background-color: #e3f2fd; 
+            background-image: url("https://www.transparenttextures.com/patterns/flower-trail.png"); border-radius: 10px; z-index: 0; 
+        }
+        .pocket { position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; 
+            background-color: #90caf9; 
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png"); clip-path: polygon(0 0, 50% 35%, 100% 0, 100% 100%, 0 100%); z-index: 20; border-radius: 0 0 10px 10px; pointer-events: none; border-top: 2px solid #fff; 
+        }
+        .flap { position: absolute; top: 0; left: 0; width: 100%; height: 60%; 
+            background-color: #64b5f6; 
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png"); clip-path: path('M0 0 L0 10 Q170 190 340 10 L340 0 Z'); transform-origin: top; transition: transform 0.6s ease, z-index 0.1s step-end 0.6s; z-index: 30; border-bottom: 2px solid #fff; 
+        }
+        .stage.flap-open .flap { transform: rotateX(180deg); z-index: 0; }
+
+        .card { position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 0) scale(1); width: 92%; height: 96%; background-color: var(--card-bg); background-image: url("https://www.transparenttextures.com/patterns/white-linen.png"); border-radius: 10px; z-index: 5; transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; align-items: center; padding: 15px; box-sizing: border-box; box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            border: 1px solid #bbdefb; overflow: hidden; 
+        }
+        .card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://cdn.pixabay.com/photo/2016/05/28/00/06/flower-1421077_1280.png'); background-size: cover; background-position: center; opacity: 0.08; mix-blend-mode: multiply; pointer-events: none; z-index: 0; 
+            filter: hue-rotate(180deg); 
+        }
+        
+        .stage.final-pos .card { transform: translate(-50%, -140px) scale(1.15); height: 190%; z-index: 50; 
+            box-shadow: 0 20px 60px rgba(21, 101, 192, 0.3); 
+        }
+        @media (max-height: 750px) { .stage.final-pos .card { transform: translate(-50%, -120px) scale(1); height: 180%; } .stage.final-pos { transform: translateY(160px); } }
+
+        .flower-corner { position: absolute; width: 90px; height: 90px; z-index: 2; background-size: contain; background-repeat: no-repeat; opacity: 0.9; filter: hue-rotate(180deg) saturate(0.8); }
+        .top-left { top: -10px; left: -10px; background-image: url('https://cdn.pixabay.com/photo/2017/02/08/17/24/fantasy-2049567_1280.png'); transform: rotate(-20deg); }
+        .top-right { top: -10px; right: -10px; background-image: url('https://cdn.pixabay.com/photo/2017/02/08/17/24/fantasy-2049567_1280.png'); transform: scaleX(-1) rotate(-20deg); }
+        .bottom-left { bottom: -10px; left: -10px; background-image: url('https://cdn.pixabay.com/photo/2016/04/13/21/28/flower-1327745_1280.png'); transform: rotate(-10deg); }
+        .bottom-right { bottom: -10px; right: -10px; background-image: url('https://cdn.pixabay.com/photo/2016/04/13/21/28/flower-1327745_1280.png'); transform: scaleX(-1) rotate(-10deg); }
+        
+        .card-content { position: relative; z-index: 10; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-color); opacity: 0; transition: opacity 1s ease 0.8s; overflow: hidden; }
+        .stage.final-pos .card-content { opacity: 1; }
+
+        .bismillah { font-family: 'Amiri', serif; font-size: 14px; color: var(--gold-color); margin-bottom: 2px; }
+        .names { font-family: 'Reem Kufi', sans-serif; font-size: 32px; 
+            color: #1565c0; 
+            margin: 2px 0; font-weight: bold; 
+            text-shadow: 1px 1px 0px #fff, 2px 2px 5px rgba(21, 101, 192, 0.2); 
+        }
+        .msg { font-size: 12px; color: #546e7a; margin: 5px 0; line-height: 1.4; width: 90%; font-style: italic; font-weight: bold; }
+        
+        .date-box { 
+            background: linear-gradient(to right, #64b5f6, #42a5f5); 
+            padding: 4px 15px; border-radius: 50px; color: #fff; font-weight: bold; margin: 5px 0; 
+            box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3); 
+            font-size: 13px; 
+        }
+        .countdown { display: flex; gap: 8px; margin: 5px 0; color: #0d47a1; }
+        .time-box { display: flex; flex-direction: column; align-items: center; background: #fff; padding: 3px 8px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border: 1px solid #bbdefb; }
+        .time-val { font-weight: bold; font-size: 14px; color: #1565c0; }
+        .time-label { font-size: 9px; color: #78909c; }
+        .location { font-size: 12px; font-weight: bold; color: #455a64; margin-top: 2px; }
+        
+        .footer-msg { margin: 5px 0; font-size: 11px; color: #78909c; font-style: italic; font-weight: bold; border-top: 1px dashed #bbdefb; padding-top: 5px; width: 90%; }
+        
+        .btn-group { display: flex; gap: 8px; margin-top: 8px; }
+        .action-btn { padding: 6px 12px; border: none; border-radius: 20px; text-decoration: none; font-size: 11px; font-weight: bold; transition: all 0.3s; display: flex; align-items: center; gap: 5px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); cursor: pointer; }
+        .map-btn { background: #1565c0; color: #fff; }
+        .cal-btn { background: #fff; color: #1565c0; border: 1px solid #1565c0; }
+        .action-btn:hover { transform: translateY(-2px); }
+
+        .joke-msg { position: absolute; bottom: -80px; width: 100%; text-align: center; color: #1565c0; font-weight: bold; font-size: 16px; background: rgba(255,255,255,0.8); padding: 8px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.5s; transform: translateY(20px); z-index: 100; }
+        .joke-msg.show { opacity: 1; transform: translateY(0); animation: bounce 2s infinite; }
+        
+        .hint { position: absolute; bottom: -60px; width: 100%; text-align: center; color: #0d47a1; font-weight: bold; animation: bounce 2s infinite; background: rgba(255,255,255,0.5); padding: 5px; border-radius: 20px; transition: opacity 0.5s; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+        .shake-warning {
+            position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
+            background: #2979ff; 
+            color: white; padding: 10px 25px; border-radius: 30px;
+            font-size: 14px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(41, 121, 255, 0.4);
+            z-index: 200; opacity: 0; pointer-events: none;
+            transition: opacity 1s ease 1s, transform 0.3s; width: max-content;
+        }
+        .shake-warning.fade-away { opacity: 0; pointer-events: none; transform: translateX(-50%) scale(0); }
+        .stage.final-pos .shake-warning { opacity: 1; pointer-events: all; }
+        .shake-warning:active { transform: translateX(-50%) scale(0.95); }
+    </style>
+</head>
+<body onclick="createHeart(event)">
+
+    <div class="oops-msg" id="oopsMsg">قولتلك بلاش! 😂</div>
+    <div class="oops-msg" id="finalJokeMsg">ما خلاص بقى.. هي لعبة؟ 😂</div>
+
+    <div class="stage" id="stage">
+        <div class="envelope-wrapper floating" id="envelopeWrapper" onclick="handleEnvelopeClick(event)">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="envelope-flower"></div>
+            </div>
+        </div>
+        
+        <div class="shake-warning" id="shakeBtn" onclick="triggerShake(event)">
+            ⚠️ اوعى تضغط هنا!
+        </div>
+
+        <div class="joke-msg" id="joke1">ما تطلع الورقة بقى! 😂</div>
+        <div class="joke-msg" id="joke2">هو أنا كان لازم أقولك؟ 🤣</div>
+
+        <div class="card">
+            <div class="flower-corner top-left"></div>
+            <div class="flower-corner top-right"></div>
+            <div class="flower-corner bottom-left"></div>
+            <div class="flower-corner bottom-right"></div>
+
+            <div class="card-content">
+                <div class="bismillah">﷽</div>
+                <p style="font-size: 12px; margin: 2px 0;">بكل الحب والسعادة ندعوكم لحفل زفاف</p>
+                <div class="names">شادي & ندى</div>
+                
+                <div class="msg">"فرحتنا تكمل بوجودكم، وبحضوركم تبقى ليلة العمر أجمل."</div>
+                
+                <div class="date-box">30 مارس 2026</div>
+
+                <div class="countdown" id="countdown">
+                    <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">يوم</span></div>
+                    <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">ساعة</span></div>
+                    <div class="time-box"><span class="time-val" id="mins">00</span><span class="time-label">دقيقة</span></div>
+                </div>
+                
+                <div class="location">قاعة رويال - Royal Hall</div>
+                
+                <div class="footer-msg">"حضوركم يسعدنا ويشرفنا، في انتظاركم لمشاركتنا الفرحة." 💙</div>
+                
+                <div class="btn-group">
+                    <a href="https://maps.google.com" target="_blank" class="action-btn map-btn"><i class="fas fa-location-dot"></i> الموقع</a>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=زفاف+شادي+وندى&dates=20260330T160000/20260330T230000" target="_blank" class="action-btn cal-btn"><i class="fas fa-calendar-plus"></i> حفظ الموعد</a>
+                </div>
+            </div>
+        </div>
+        <div class="hint" id="hintText">اضغط لفتح الدعوة 💎</div>
+    </div>
+
+    <script>
+        let clickStage = 0;
+        let shakeCount = 0;
+        let isShaking = false;
+        
+        function handleEnvelopeClick(e) {
+            e.stopPropagation();
+            const stage = document.getElementById('stage');
+            const wrapper = document.getElementById('envelopeWrapper');
+            const hint = document.getElementById('hintText');
+            const joke1 = document.getElementById('joke1');
+            const joke2 = document.getElementById('joke2');
+
+            joke1.classList.remove('show');
+            joke2.classList.remove('show');
+
+            if (clickStage === 0) {
+                clickStage = 1; wrapper.classList.remove('floating'); hint.style.opacity = '0';
+                stage.classList.add('flap-open'); setTimeout(() => { joke1.classList.add('show'); }, 600);
+            } else if (clickStage === 1) {
+                clickStage = 2;
+                setTimeout(() => { joke2.classList.add('show'); }, 200);
+                setTimeout(() => {
+                    joke2.classList.remove('show'); stage.classList.add('final-pos');
+                }, 1500);
+            }
+        }
+
+        // مقلب الهز
+        function triggerShake(e) {
+            e.stopPropagation();
+            const shakeBtn = document.getElementById('shakeBtn');
+            const oopsMsg = document.getElementById('oopsMsg');
+            const finalMsg = document.getElementById('finalJokeMsg');
+
+            if (shakeBtn.classList.contains('fade-away') || isShaking) return;
+            isShaking = true; shakeCount++;
+            if (navigator.vibrate) navigator.vibrate(200);
+
+            oopsMsg.classList.remove('show');
+            finalMsg.classList.remove('show');
+
+            if (shakeCount >= 3) {
+                setTimeout(() => finalMsg.classList.add('show'), 50);
+                setTimeout(() => { 
+                    finalMsg.classList.remove('show'); 
+                    shakeBtn.classList.add('fade-away'); 
+                    isShaking = false;
+                }, 2000);
+                return;
+            }
+
+            const stage = document.getElementById('stage');
+            document.body.classList.add('shaking'); stage.classList.add('messy'); 
+            setTimeout(() => oopsMsg.classList.add('show'), 100);
+
+            setTimeout(() => { 
+                document.body.classList.remove('shaking'); 
+                oopsMsg.classList.remove('show'); 
+                stage.classList.remove('messy');
+                isShaking = false; 
+            }, 1500);
+        }
+
+        function createHeart(e) {
+            if(e.target.closest('a') || e.target.closest('button') || e.target.closest('.shake-warning')) return;
+            const heart = document.createElement('div');
+            heart.classList.add('touch-heart');
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        }
+
+        const weddingDate = new Date("March 30, 2026 16:00:00").getTime();
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            if (distance < 0) { clearInterval(timer); document.getElementById("countdown").innerHTML = "ألف مبروك!"; }
+        }, 1000);
+    </script>
+</body>
+</html>
